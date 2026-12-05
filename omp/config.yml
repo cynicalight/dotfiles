@@ -1,27 +1,27 @@
 modelRoles:
-  default: openai-codex/gpt-6.2-sol:medium
-  task: openai-codex/gpt-6.2-sol:medium
-  plan: openai-codex/gpt-6.2-astra:high
-  vision: openai-codex/gpt-6.1-terra:medium
-  slow: openai-codex/gpt-6.2-astra:high
-  review: openai-codex/gpt-6.2-astra:medium
-  claude: anthropic/claude-opus-5-5:medium
-  design: anthropic/claude-opus-5-5:medium
-  video: anthropic/claude-opus-5-5:medium
-  write: anthropic/claude-sonnet-5-5:medium
-  advisor: anthropic/claude-opus-5-5:medium
-  smol: openai-codex/gpt-6.1-terra:low
+  default: magpie/auto/claude-opus-5-5:medium
+  task: magpie/codex/gpt-6.2-sol:medium
+  plan: magpie/auto/claude-fable-5-2:high
+  vision: magpie/codex/gpt-6.1-terra:medium
+  slow: magpie/codex/gpt-6.2-astra:high
+  review: magpie/codex/gpt-6.2-astra:medium
+  claude: magpie/auto/claude-opus-5-5:medium
+  design: magpie/auto/claude-opus-5-5:medium
+  video: magpie/auto/claude-opus-5-5:medium
+  write: magpie/auto/gemini-4-neon:medium
+  smol: magpie/auto/claude-sonnet-5-5:medium
   commit: magpie/grok/grok-4.7-build-fast:low
   widget: magpie/grok/grok-4.7-build-fast:low
   grok: magpie/grok/grok-4.7:medium
-  deepseek: deepseek/deepseek-v4-pro:medium
-  image: openai-codex/gpt-image-2
+  deepseek: magpie/deepseek/deepseek-v4-pro:medium
+  image: magpie/codex/gpt-image-2
+  advisor: magpie/auto/claude-opus-5-5
 composer:
   shape: claude
   tokenRate: true
 theme:
   light: light-dawn
-  dark: sandstone
+  dark: dark-forest
 update:
   auto: false
 setupVersion: 3
@@ -37,7 +37,22 @@ cycleOrder:
   - default
   - plan
   - design
+  - write
 dev:
   autoqaConsent: granted
 generate_image:
   enabled: true
+memory:
+  backend: hindsight
+hindsight:
+  apiUrl: https://ubuntu.tailb5a1a4.ts.net:8443
+  bankId: bu44er-personal
+autolearn:
+  enabled: true
+codexResets:
+  autoRedeemWeekly: "yes"
+advisor:
+  enabled: false
+defaultThinkingLevel: medium
+claudeResets:
+  autoRedeem5h: "no"
