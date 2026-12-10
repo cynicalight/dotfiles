@@ -31,7 +31,7 @@ setupVersion: 3
 task:
   agentModelOverrides:
     reviewer: "@review"
-    security-reviewer: "@review"
+    security-reviewer: "@sec"
     scout: "@default"
     task: "@task"
     sonic: "@smol"
