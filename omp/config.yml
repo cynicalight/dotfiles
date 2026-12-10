@@ -16,6 +16,9 @@ modelRoles:
   deepseek: magpie/deepseek/deepseek-v4-pro:medium
   image: magpie/codex/gpt-image-2
   advisor: magpie/auto/claude-opus-5-5
+  sec: magpie/claude-proxy/claude-opus-5-5:medium
+  def: magpie/auto/claude-opus-5-5:medium
+  tmp: magpie/zhipu/glm-5.4:medium
 composer:
   shape: claude
   tokenRate: true
@@ -33,11 +36,11 @@ task:
     task: "@task"
     sonic: "@smol"
 cycleOrder:
-  - smol
-  - default
   - plan
-  - design
+  - def
+  - smol
   - write
+  - sec
 dev:
   autoqaConsent: granted
 generate_image:
