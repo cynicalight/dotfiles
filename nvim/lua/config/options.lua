@@ -21,12 +21,14 @@ vim.opt.expandtab = true
 
 vim.g.autoformat = false
 
--- Locally nvim auto-detects pbcopy/pbpaste.
--- Over SSH: copy via OSC 52 (to the local system clipboard), but paste from
--- an in-memory cache. OSC 52 *paste* needs the terminal to answer a clipboard
--- read, which Rex doesn't do → "Timed out waiting for a clipboard response".
--- To paste text copied outside nvim over SSH, use Cmd+V.
-if vim.env.SSH_TTY or vim.env.SSH_CONNECTION then
+-- On macOS nvim auto-detects pbcopy/pbpaste.
+-- Elsewhere (SSH, or a Rex server on Linux where the shell has no SSH_* vars
+-- and no xclip/wl-copy): copy via OSC 52 (the terminal forwards it to the
+-- local system clipboard), but paste from an in-memory cache. OSC 52 *paste*
+-- needs the terminal to answer a clipboard read, which Rex doesn't do →
+-- "Timed out waiting for a clipboard response".
+-- To paste text copied outside nvim, use Cmd+V.
+if vim.fn.has("mac") == 0 or vim.env.SSH_TTY or vim.env.SSH_CONNECTION then
   local osc52 = require("vim.ui.clipboard.osc52")
   local cache = { ["+"] = { { "" }, "v" }, ["*"] = { { "" }, "v" } }
   local function copy(reg)

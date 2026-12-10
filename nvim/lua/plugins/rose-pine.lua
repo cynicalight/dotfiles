@@ -10,7 +10,6 @@ return {
                 transparency = true,
             },
             groups = {
-                background = "#f7f3ee", -- 奶白底
                 panel = "#efebe5", -- 比背景深一点，给浮窗/面板分层
                 border = "#c8beb3", -- 边框更明显
                 comment = "muted",
@@ -18,9 +17,6 @@ return {
                 punctuation = "subtle",
             },
             highlight_groups = {
-                Normal = { bg = "#f7f3ee" },
-                NormalNC = { bg = "#f7f3ee" },
-
                 NormalFloat = { bg = "#efebe5" },
                 FloatBorder = { bg = "#efebe5", fg = "#c8beb3" },
 
